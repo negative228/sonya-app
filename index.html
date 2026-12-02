@@ -1,3 +1,5 @@
+termux-setup-storage
+cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,133 +8,26 @@
   <title>Соня Фейсчитер</title>
   <script src="https://telegram.org"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
-    body {
-      background: radial-gradient(circle at top, #2e1045 0%, #12071f 100%);
-      color: #fff;
-      min-height: 100vh;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow-x: hidden;
-    }
-    .top-bar {
-      width: 100%;
-      max-width: 400px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 10px 16px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 105, 180, 0.25);
-    }
-    .coins { font-size: 19px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 6px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; -webkit-user-select: none; }
+    body { background: radial-gradient(circle at top, #2e1045 0%, #12071f 100%); color: #fff; min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+    .top-bar { width: 100%; max-width: 400px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); padding: 10px 16px; border-radius: 16px; margin-bottom: 14px; border: 1px solid rgba(255,105,180,0.3); }
+    .coins { font-size: 19px; font-weight: 800; color: #fbbf24; }
     .lvl { font-size: 13px; background: #ec4899; padding: 4px 10px; border-radius: 12px; font-weight: 700; }
-    .card {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 105, 180, 0.3);
-      border-radius: 26px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
-      position: relative;
-    }
-    .tap-btn {
-      position: relative;
-      width: 150px;
-      height: 150px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 4px solid #f472b6;
-      background: #2d1441;
-      padding: 0;
-      cursor: pointer;
-      box-shadow: 0 0 28px rgba(244, 114, 182, 0.7);
-      transition: transform 0.08s;
-      display: block;
-      overflow: visible;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
+    .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,105,180,0.3); border-radius: 26px; padding: 20px; width: 100%; max-width: 400px; text-align: center; position: relative; }
+    .tap-btn { position: relative; width: 150px; height: 150px; margin: 0 auto 12px; border-radius: 50%; border: 4px solid #f472b6; background: #2d1441; padding: 0; cursor: pointer; box-shadow: 0 0 28px rgba(244,114,182,0.7); display: block; touch-action: manipulation; }
     .tap-btn:active { transform: scale(0.9); }
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-      pointer-events: none;
-    }
-    .float-plus {
-      position: absolute;
-      color: #fbbf24;
-      font-weight: 900;
-      font-size: 24px;
-      pointer-events: none;
-      animation: flyUp 0.7s ease-out forwards;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-      z-index: 20;
-      left: 50%;
-      top: 10px;
-      transform: translateX(-50%);
-    }
-    @keyframes flyUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -60px) scale(1.35); }
-    }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; pointer-events: none; }
+    .float-plus { position: absolute; color: #fbbf24; font-weight: 900; font-size: 24px; pointer-events: none; animation: flyUp 0.7s ease-out forwards; left: 50%; top: 10px; transform: translateX(-50%); }
+    @keyframes flyUp { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -60px); } }
     h1 { font-size: 21px; margin-bottom: 4px; }
     .subtitle { font-size: 13px; color: #f472b6; margin-bottom: 14px; }
-    .speech {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 13.5px;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fbcfe8;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
+    .speech { background: rgba(0,0,0,0.35); border-radius: 16px; padding: 12px; font-size: 13.5px; min-height: 54px; display: flex; align-items: center; justify-content: center; color: #fbcfe8; margin-bottom: 16px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: none;
-      background: rgba(255,255,255,0.1);
-      color: #cbd5e1;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .tab-btn { flex: 1; padding: 10px; border-radius: 12px; border: none; background: rgba(255,255,255,0.1); color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: #ec4899; color: #fff; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .item-btn {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 11px 8px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .item-btn.active {
-      background: linear-gradient(45deg, #ec4899, #8b5cf6);
-      border-color: #f472b6;
-    }
+    .item-btn { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14); color: #fff; padding: 11px 8px; border-radius: 14px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .item-btn.active { background: linear-gradient(45deg, #ec4899, #8b5cf6); border-color: #f472b6; }
     .price { font-size: 11px; color: #fbbf24; font-weight: 700; }
     .hidden { display: none; }
   </style>
@@ -142,166 +37,121 @@
     <div class="coins">🪙 <span id="coins-val">0</span></div>
     <div class="lvl">Симпатия: <span id="love-val">1</span> ур.</div>
   </div>
-
   <div class="card">
     <button type="button" class="tap-btn" id="tap-btn">
-      <img src="IMG_20261202_133150_640.jpg" alt="Соня" class="avatar-img" onerror="this.src='https://memegen.link'">
+      <img src="IMG_20261202_133150_640.jpg" alt="Соня" class="avatar-img">
     </button>
     <h1>Соня Фейсчитер</h1>
     <div class="subtitle" id="status-text">Характер: Дерзкая цундере 😤</div>
-
     <div class="speech" id="speech">Жми на мою фотку, чтобы фармить монетки, дурак! 😤</div>
-
     <div class="tabs">
-      <button type="button" class="tab-btn active" id="tab-modes" onclick="switchTab('modes')">🎭 Характеры</button>
-      <button type="button" class="tab-btn" id="tab-shop" onclick="switchTab('shop')">🎁 Подарки</button>
+      <button type="button" class="tab-btn active" id="tab-modes">🎭 Характеры</button>
+      <button type="button" class="tab-btn" id="tab-shop">🎁 Подарки</button>
     </div>
-
     <div class="grid" id="panel-modes">
-      <button type="button" class="item-btn active" onclick="setMode('tsundere', 'Дерзкая цундере 😤', 'Хмф! Не пялься на меня так, дурак! 😤', this)">😤 Цундере</button>
-      <button type="button" class="item-btn" onclick="setMode('cute', 'Милая зайка 🥰', 'Мур-мур, котик! Ты зашел ко мне 🥰💕', this)">🥰 Милая</button>
-      <button type="button" class="item-btn" onclick="setMode('angry', 'Злая и обиженная 😡', 'Чего тыкаешь?! Я вообще-то злюсь! 😡', this)">😡 Злая</button>
-      <button type="button" class="item-btn" onclick="setMode('yandere', 'Одержимая яндере 🔪', 'Ты ведь смотришь только на меня?.. ❤️🔪', this)">🔪 Яндере</button>
-      <button type="button" class="item-btn" onclick="setMode('bro', 'Свойский вайб 😎', 'Салют, бро! Погнали суетить 😎🔥', this)">😎 Бро</button>
-      <button type="button" class="item-btn" onclick="setMode('toxic', 'Токсичная Соня 🙄', 'Ой, ну наконец-то объявился 🙄💅', this)">🙄 Токсик</button>
+      <button type="button" class="item-btn active" data-mode="tsundere" data-title="Дерзкая цундере 😤" data-phrase="Хмф! Не пялься на меня так, дурак! 😤">😤 Цундере</button>
+      <button type="button" class="item-btn" data-mode="cute" data-title="Милая зайка 🥰" data-phrase="Мур-мур, котик! Ты зашел ко мне 🥰💕">🥰 Милая</button>
+      <button type="button" class="item-btn" data-mode="angry" data-title="Злая и обиженная 😡" data-phrase="Чего тыкаешь?! Я вообще-то злюсь! 😡">😡 Злая</button>
+      <button type="button" class="item-btn" data-mode="yandere" data-title="Одержимая яндере 🔪" data-phrase="Ты ведь смотришь только на меня?.. ❤️🔪">🔪 Яндере</button>
+      <button type="button" class="item-btn" data-mode="bro" data-title="Свойский вайб 😎" data-phrase="Салют, бро! Погнали суетить 😎🔥">😎 Бро</button>
+      <button type="button" class="item-btn" data-mode="toxic" data-title="Токсичная Соня 🙄" data-phrase="Ой, ну наконец-то объявился 🙄💅">🙄 Токсик</button>
     </div>
-
     <div class="grid hidden" id="panel-shop">
-      <button type="button" class="item-btn" onclick="buyGift(50, 1, 'Ммм, вкусный энергетик! Спасибо, котик ⚡️💕')">
-        <span>🥤 Энергетик</span>
-        <span class="price">🪙 50</span>
-      </button>
-      <button type="button" class="item-btn" onclick="buyGift(150, 3, 'Ого, роллы?! Ладно, ты сегодня молодец, дурак 😳🍣')">
-        <span>🍣 Сет роллов</span>
-        <span class="price">🪙 150</span>
-      </button>
-      <button type="button" class="item-btn" onclick="buyGift(400, 8, 'Аааа, огромный плюшевый медведь!! Обожаю тебя! 🥰🧸')">
-        <span>🧸 Плюшевый мишка</span>
-        <span class="price">🪙 400</span>
-      </button>
-      <button type="button" class="item-btn" onclick="buyGift(1000, 25, 'СЕРЬЕЗНО?! Новый скин в CS?! Я вся твоя, любимый!! 🔥💎')">
-        <span>🔪 Нож в CS2</span>
-        <span class="price">🪙 1000</span>
-      </button>
+      <button type="button" class="item-btn" data-cost="50" data-lvl="1" data-msg="Ммм, вкусный энергетик! Спасибо, котик ⚡️💕"><span>🥤 Энергетик</span><span class="price">🪙 50</span></button>
+      <button type="button" class="item-btn" data-cost="150" data-lvl="3" data-msg="Ого, роллы?! Ладно, ты сегодня молодец, дурак 😳🍣"><span>🍣 Сет роллов</span><span class="price">🪙 150</span></button>
+      <button type="button" class="item-btn" data-cost="400" data-lvl="8" data-msg="Аааа, огромный плюшевый медведь!! Обожаю тебя! 🥰🧸"><span>🧸 Плюшевый мишка</span><span class="price">🪙 400</span></button>
+      <button type="button" class="item-btn" data-cost="1000" data-lvl="25" data-msg="СЕРЬЕЗНО?! Новый скин в CS?! Я вся твоя, любимый!! 🔥💎"><span>🔪 Нож в CS2</span><span class="price">🪙 1000</span></button>
     </div>
   </div>
-
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    let coins = parseInt(localStorage.getItem('sonya_coins') || '0');
-    let love = parseInt(localStorage.getItem('sonya_love_lvl') || '1');
-    let perTap = parseInt(localStorage.getItem('sonya_pertap') || '1');
-    let audioCtx = null;
-    let lastTap = 0;
-
-    updateUI();
-
+    var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+    var coins = parseInt(localStorage.getItem('sonya_coins') || '0', 10);
+    var love = parseInt(localStorage.getItem('sonya_love_lvl') || '1', 10);
+    var perTap = parseInt(localStorage.getItem('sonya_pertap') || '1', 10);
+    var audioCtx = null;
     function updateUI() {
-      document.getElementById('coins-val').innerText = coins;
-      document.getElementById('love-val').innerText = love;
+      document.getElementById('coins-val').textContent = coins;
+      document.getElementById('love-val').textContent = love;
     }
-
+    updateUI();
     function playMeow() {
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContext();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        var now = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(550, now);
         osc.frequency.exponentialRampToValueAtTime(920, now + 0.08);
         osc.frequency.exponentialRampToValueAtTime(620, now + 0.24);
-
         gain.gain.setValueAtTime(0.05, now);
-        gain.gain.linearRampToValueAtTime(0.35, now + 0.05);
+        gain.gain.linearRampToValueAtTime(0.4, now + 0.05);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.26);
       } catch (e) {}
     }
-
-    function handleTap(e) {
-      const now = Date.now();
-      if (now - lastTap < 60) return;
-      lastTap = now;
-
+    document.getElementById('tap-btn').addEventListener('click', function() {
       coins += perTap;
       localStorage.setItem('sonya_coins', coins);
       updateUI();
-
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-      if (navigator.vibrate) navigator.vibrate(30);
+      if (navigator.vibrate) navigator.vibrate(35);
       playMeow();
-
-      const btn = document.getElementById('tap-btn');
-      const plus = document.createElement('div');
+      var plus = document.createElement('div');
       plus.className = 'float-plus';
-      plus.innerText = '+' + perTap + ' 🪙';
-      btn.appendChild(plus);
-      setTimeout(() => plus.remove(), 700);
-
-      if (Math.random() < 0.25) {
-        const phrases = [
-          "Мяу! Не тыкай так часто, дурак! 😳",
-          "Хмф... копи монетки на подарочки для меня! 🙄💕",
-          "Еще чуть-чуть погладишь — и я растаю... 😳❤️",
-          "Ты у меня самый упорный, котик 🥰"
-        ];
-        document.getElementById('speech').innerText = phrases[Math.floor(Math.random() * phrases.length)];
-      }
+      plus.textContent = '+' + perTap + ' 🪙';
+      this.appendChild(plus);
+      setTimeout(function() { plus.remove(); }, 700);
+    });
+    document.getElementById('tab-modes').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('tab-shop').classList.remove('active');
+      document.getElementById('panel-modes').classList.remove('hidden');
+      document.getElementById('panel-shop').classList.add('hidden');
+    });
+    document.getElementById('tab-shop').addEventListener('click', function() {
+      this.classList.add('active');
+      document.getElementById('tab-modes').classList.remove('active');
+      document.getElementById('panel-shop').classList.remove('hidden');
+      document.getElementById('panel-modes').classList.add('hidden');
+    });
+    var modeBtns = document.querySelectorAll('#panel-modes .item-btn');
+    for (var i = 0; i < modeBtns.length; i++) {
+      modeBtns[i].addEventListener('click', function() {
+        for (var j = 0; j < modeBtns.length; j++) modeBtns[j].classList.remove('active');
+        this.classList.add('active');
+        document.getElementById('status-text').textContent = 'Характер: ' + this.getAttribute('data-title');
+        document.getElementById('speech').textContent = this.getAttribute('data-phrase');
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        if (tg) { try { tg.sendData(JSON.stringify({ action: 'set_mode', mode: this.getAttribute('data-mode') })); } catch (e) {} }
+      });
     }
-
-    const tapBtn = document.getElementById('tap-btn');
-    tapBtn.addEventListener('pointerdown', handleTap);
-    tapBtn.addEventListener('click', handleTap);
-
-    function switchTab(tab) {
-      
-    function switchTab(tab) {
-      document.getElementById('tab-modes').classList.toggle('active', tab === 'modes');
-      document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
-Используйте код с осторожностью.
-document.getElementById('panel-modes').classList.toggle('hidden', tab !== 'modes');
-document.getElementById('panel-shop').classList.toggle('hidden', tab !== 'shop');
-}
-function buyGift(cost, lvlGain, reaction) {
-if (coins < cost) {
-document.getElementById('speech').innerText = Не хватает монеток, дурак! Нужно еще ${cost - coins} 🪙 😤;
-if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-return;
-}
-coins -= cost;
-love += lvlGain;
-perTap = Math.max(1, Math.floor(love / 2));
+    var shopBtns = document.querySelectorAll('#panel-shop .item-btn');
+    for (var k = 0; k < shopBtns.length; k++) {
+      shopBtns[k].addEventListener('click', function() {
+        var cost = parseInt(this.getAttribute('data-cost'), 10);
+        var lvlGain = parseInt(this.getAttribute('data-lvl'), 10);
+        if (coins < cost) {
+          document.getElementById('speech').textContent = 'Не хватает монеток! Нужно еще ' + (cost - coins) + ' 🪙 😤';
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+          return;
+        }
+        coins -= cost;
+        love += lvlGain;
+        perTap = Math.max(1, Math.floor(love / 2));
 localStorage.setItem('sonya_coins', coins);
 localStorage.setItem('sonya_love_lvl', love);
 localStorage.setItem('sonya_pertap', perTap);
 updateUI();
-document.getElementById('speech').innerText = reaction +  (+${lvlGain} ур. симпатии, теперь +${perTap} за тап!);
+document.getElementById('speech').textContent = this.getAttribute('data-msg') + ' (+' + lvlGain + ' ур. симпатии!)';
 if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
 playMeow();
-}
-function setMode(mode, title, phrase, btn) {
-document.querySelectorAll('#panel-modes .item-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('status-text').innerText = 'Характер: ' + title;
-document.getElementById('speech').innerText = phrase;
-if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-if (tg) {
-try {
-tg.sendData(JSON.stringify({ action: "set_mode", mode: mode }));
-} catch (e) {}
-}
-}
-      document.getElementById('tab-modes').classList.toggle('active', tab === 'modes');
-      document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
+});
+    }
+    
