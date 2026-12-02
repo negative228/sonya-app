@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Соня Фейсчитер v3</title>
+  <title>Соня Фейсчитер</title>
   <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
@@ -57,6 +57,7 @@
       transition: transform 0.08s;
       display: block;
       overflow: visible;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
     .tap-btn:active { transform: scale(0.9); }
@@ -92,7 +93,7 @@
       border-radius: 16px;
       padding: 12px;
       font-size: 13.5px;
-      min-height: 52px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,8 +144,8 @@
   </div>
 
   <div class="card">
-    <button type="button" class="tap-btn" id="tap-btn" onclick="doTap(event)">
-      <img src="IMG_20261202_133150_640.jpg" alt="Соня" class="avatar-img">
+    <button type="button" class="tap-btn" id="tap-btn">
+      <img src="IMG_20261202_133150_640.jpg" alt="Соня" class="avatar-img" onerror="this.src='https://memegen.link'">
     </button>
     <h1>Соня Фейсчитер</h1>
     <div class="subtitle" id="status-text">Характер: Дерзкая цундере 😤</div>
@@ -161,6 +162,8 @@
       <button type="button" class="item-btn" onclick="setMode('cute', 'Милая зайка 🥰', 'Мур-мур, котик! Ты зашел ко мне 🥰💕', this)">🥰 Милая</button>
       <button type="button" class="item-btn" onclick="setMode('angry', 'Злая и обиженная 😡', 'Чего тыкаешь?! Я вообще-то злюсь! 😡', this)">😡 Злая</button>
       <button type="button" class="item-btn" onclick="setMode('yandere', 'Одержимая яндере 🔪', 'Ты ведь смотришь только на меня?.. ❤️🔪', this)">🔪 Яндере</button>
+      <button type="button" class="item-btn" onclick="setMode('bro', 'Свойский вайб 😎', 'Салют, бро! Погнали суетить 😎🔥', this)">😎 Бро</button>
+      <button type="button" class="item-btn" onclick="setMode('toxic', 'Токсичная Соня 🙄', 'Ой, ну наконец-то объявился 🙄💅', this)">🙄 Токсик</button>
     </div>
 
     <div class="grid hidden" id="panel-shop">
@@ -185,12 +188,16 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) tg.expand();
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     let coins = parseInt(localStorage.getItem('sonya_coins') || '0');
     let love = parseInt(localStorage.getItem('sonya_love_lvl') || '1');
     let perTap = parseInt(localStorage.getItem('sonya_pertap') || '1');
     let audioCtx = null;
+    let lastTap = 0;
 
     updateUI();
 
@@ -223,7 +230,11 @@
       } catch (e) {}
     }
 
-    function doTap(e) {
+    function handleTap(e) {
+      const now = Date.now();
+      if (now - lastTap < 60) return;
+      lastTap = now;
+
       coins += perTap;
       localStorage.setItem('sonya_coins', coins);
       updateUI();
@@ -250,12 +261,31 @@
       }
     }
 
+    const tapBtn = document.getElementById('tap-btn');
+    tapBtn.addEventListener('pointerdown', handleTap);
+    tapBtn.addEventListener('click', handleTap);
+
+    function switchTab(tab) {
+      
     function switchTab(tab) {
       document.getElementById('tab-modes').classList.toggle('active', tab === 'modes');
       document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
-      document.getElementById('panel-modes').classList.toggle('hidden', tab !== 'modes');
-      document.getElementById('panel-shop').classList.toggle('hidden', tab !== 'shop');
-    }localStorage.setItem('sonya_pertap', perTap);
+Используйте код с осторожностью.
+document.getElementById('panel-modes').classList.toggle('hidden', tab !== 'modes');
+document.getElementById('panel-shop').classList.toggle('hidden', tab !== 'shop');
+}
+function buyGift(cost, lvlGain, reaction) {
+if (coins < cost) {
+document.getElementById('speech').innerText = Не хватает монеток, дурак! Нужно еще ${cost - coins} 🪙 😤;
+if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+return;
+}
+coins -= cost;
+love += lvlGain;
+perTap = Math.max(1, Math.floor(love / 2));
+localStorage.setItem('sonya_coins', coins);
+localStorage.setItem('sonya_love_lvl', love);
+localStorage.setItem('sonya_pertap', perTap);
 updateUI();
 document.getElementById('speech').innerText = reaction +  (+${lvlGain} ур. симпатии, теперь +${perTap} за тап!);
 if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
@@ -267,17 +297,11 @@ btn.classList.add('active');
 document.getElementById('status-text').innerText = 'Характер: ' + title;
 document.getElementById('speech').innerText = phrase;
 if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-if (tg) tg.sendData(JSON.stringify({ action: "set_mode", mode: mode }));
-                      }
-
-    function buyGift(cost, lvlGain, reaction) {
-      if (coins < cost) {
-        document.getElementById('speech').innerText = `Не хватает монеток, дурак! Нужно еще ${cost - coins} 🪙 😤`;
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-        return;
-      }
-      coins -= cost;
-      love += lvlGain;
-      perTap = Math.max(1, Math.floor(love / 2));
-      localStorage.setItem('sonya_coins', coins);
-      localStorage.setItem('sonya_love_lvl', love);
+if (tg) {
+try {
+tg.sendData(JSON.stringify({ action: "set_mode", mode: mode }));
+} catch (e) {}
+}
+}
+      document.getElementById('tab-modes').classList.toggle('active', tab === 'modes');
+      document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
