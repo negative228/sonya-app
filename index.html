@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Соня Фейсчитер</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #1a0b2e 0%, #2d1441 50%, #160a24 100%);
+      color: #fff;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 105, 180, 0.3);
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff4d94, #a855f7);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      user-select: none;
+      box-shadow: 0 0 20px rgba(255, 77, 148, 0.5);
+    }
+    .avatar:active { transform: scale(0.9); }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: #f472b6; margin-bottom: 16px; }
+    .love-box { margin-bottom: 20px; }
+    .love-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #e2e8f0; }
+    .progress-bg { background: rgba(255,255,255,0.15); border-radius: 10px; height: 10px; overflow: hidden; }
+    .progress-fill { background: linear-gradient(90deg, #ec4899, #f43f5e); height: 100%; width: 20%; transition: width 0.3s; }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    button.mode-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button.mode-btn.active {
+      background: linear-gradient(45deg, #ec4899, #8b5cf6);
+      border-color: #f472b6;
+      box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    }
+    .speech {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbcfe8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar" id="avatar" onclick="tapSonya()">😤</div>
+    <h1>Соня Фейсчитер</h1>
+    <div class="subtitle" id="status-text">Режим: Дерзкая цундере</div>
+
+    <div class="love-box">
+      <div class="love-label">
+        <span>Уровень симпатии</span>
+        <span id="love-val">20%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-fill" id="love-bar"></div>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" onclick="setMode('tsundere', '😤', 'Дерзкая цундере', 'Хмф! Не пялься на меня так, дурак! 😤', this)">😤 Цундере</button>
+      <button class="mode-btn" onclick="setMode('cute', '🥰', 'Милая зайка', 'Мур-мур, котик! Ты зашел ко мне в гости 🥰💕', this)">🥰 Милая</button>
+      <button class="mode-btn" onclick="setMode('angry', '😡', 'Злая и обиженная', 'Чего тыкаешь?! Я вообще-то злюсь! 😡💢', this)">😡 Злая</button>
+      <button class="mode-btn" onclick="setMode('yandere', '🔪', 'Одержимая яндере', 'Ты ведь смотришь только на меня, любимый?.. ❤️🔪', this)">🔪 Яндере</button>
+    </div>
+
+    <div class="speech" id="speech">Тапни по мне или выбери моё настроение, дурак! 😤</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let love = parseInt(localStorage.getItem('sonya_love') || '20');
+    updateLoveUI();
+
+    function updateLoveUI() {
+      document.getElementById('love-val').innerText = love + '%';
+      document.getElementById('love-bar').style.width = love + '%';
+    }
+
+    function tapSonya() {
+      if (love < 100) love = Math.min(100, love + 5);
+      localStorage.setItem('sonya_love', love);
+      updateLoveUI();
+      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+
+      const phrases = [
+        "Эй! Не тыкай в меня так, дурак! 😳",
+        "Хмф... ладно, можешь еще чуть-чуть погладить 🙄💕",
+        "Ты чего творишь?! У меня же сердечко стучит! 😳❤️",
+        "Мур... ну ладно, ты у меня самый лучший, котик 🥰"
+      ];
+      document.getElementById('speech').innerText = phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    function setMode(mode, emoji, title, phrase, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('avatar').innerText = emoji;
+      document.getElementById('status-text').innerText = 'Режим: ' + title;
+      document.getElementById('speech').innerText = phrase;
+      if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      
+      // Отправляем выбранный режим обратно в бота Telegram!
+      tg.sendData(JSON.stringify({ action: "set_mode", mode: mode }));
+    }
+  </script>
+</body>
+</html>
