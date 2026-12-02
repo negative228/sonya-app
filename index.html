@@ -255,7 +255,20 @@
       document.getElementById('tab-shop').classList.toggle('active', tab === 'shop');
       document.getElementById('panel-modes').classList.toggle('hidden', tab !== 'modes');
       document.getElementById('panel-shop').classList.toggle('hidden', tab !== 'shop');
-    }
+    }localStorage.setItem('sonya_pertap', perTap);
+updateUI();
+document.getElementById('speech').innerText = reaction +  (+${lvlGain} ур. симпатии, теперь +${perTap} за тап!);
+if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+playMeow();
+}
+function setMode(mode, title, phrase, btn) {
+document.querySelectorAll('#panel-modes .item-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('status-text').innerText = 'Характер: ' + title;
+document.getElementById('speech').innerText = phrase;
+if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+if (tg) tg.sendData(JSON.stringify({ action: "set_mode", mode: mode }));
+                      }
 
     function buyGift(cost, lvlGain, reaction) {
       if (coins < cost) {
