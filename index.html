@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Соня Фейсчитер</title>
+  <title>Соня Фейсчитер v3</title>
   <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
@@ -43,39 +43,47 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
       position: relative;
     }
-    .avatar-wrap {
+    .tap-btn {
       position: relative;
-      width: 140px;
-      height: 140px;
+      width: 150px;
+      height: 150px;
       margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 4px solid #f472b6;
+      background: #2d1441;
+      padding: 0;
       cursor: pointer;
-      touch-action: manipulation;
+      box-shadow: 0 0 28px rgba(244, 114, 182, 0.7);
+      transition: transform 0.08s;
+      display: block;
+      overflow: visible;
       -webkit-tap-highlight-color: transparent;
     }
+    .tap-btn:active { transform: scale(0.9); }
     .avatar-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      border: 3px solid #f472b6;
-      box-shadow: 0 0 25px rgba(244, 114, 182, 0.6);
-      transition: transform 0.08s;
+      display: block;
       pointer-events: none;
     }
-    .avatar-wrap.tapped .avatar-img { transform: scale(0.91); }
     .float-plus {
       position: absolute;
       color: #fbbf24;
       font-weight: 900;
-      font-size: 22px;
+      font-size: 24px;
       pointer-events: none;
-      animation: flyUp 0.75s ease-out forwards;
+      animation: flyUp 0.7s ease-out forwards;
       text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-      z-index: 10;
+      z-index: 20;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
     }
     @keyframes flyUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-55px) scale(1.3); }
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -60px) scale(1.35); }
     }
     h1 { font-size: 21px; margin-bottom: 4px; }
     .subtitle { font-size: 13px; color: #f472b6; margin-bottom: 14px; }
@@ -135,40 +143,40 @@
   </div>
 
   <div class="card">
-    <div class="avatar-wrap" id="avatar-box">
+    <button type="button" class="tap-btn" id="tap-btn" onclick="doTap(event)">
       <img src="IMG_20261202_133150_640.jpg" alt="Соня" class="avatar-img">
-    </div>
+    </button>
     <h1>Соня Фейсчитер</h1>
     <div class="subtitle" id="status-text">Характер: Дерзкая цундере 😤</div>
 
-    <div class="speech" id="speech">Тапай по мне, чтобы зарабатывать монетки, дурак! 😤</div>
+    <div class="speech" id="speech">Жми на мою фотку, чтобы фармить монетки, дурак! 😤</div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tab-modes" onclick="switchTab('modes')">🎭 Характеры</button>
-      <button class="tab-btn" id="tab-shop" onclick="switchTab('shop')">🎁 Подарки</button>
+      <button type="button" class="tab-btn active" id="tab-modes" onclick="switchTab('modes')">🎭 Характеры</button>
+      <button type="button" class="tab-btn" id="tab-shop" onclick="switchTab('shop')">🎁 Подарки</button>
     </div>
 
     <div class="grid" id="panel-modes">
-      <button class="item-btn active" onclick="setMode('tsundere', 'Дерзкая цундере 😤', 'Хмф! Не пялься на меня так, дурак! 😤', this)">😤 Цундере</button>
-      <button class="item-btn" onclick="setMode('cute', 'Милая зайка 🥰', 'Мур-мур, котик! Ты зашел ко мне 🥰💕', this)">🥰 Милая</button>
-      <button class="item-btn" onclick="setMode('angry', 'Злая и обиженная 😡', 'Чего тыкаешь?! Я вообще-то злюсь! 😡', this)">😡 Злая</button>
-      <button class="item-btn" onclick="setMode('yandere', 'Одержимая яндере 🔪', 'Ты ведь смотришь только на меня?.. ❤️🔪', this)">🔪 Яндере</button>
+      <button type="button" class="item-btn active" onclick="setMode('tsundere', 'Дерзкая цундере 😤', 'Хмф! Не пялься на меня так, дурак! 😤', this)">😤 Цундере</button>
+      <button type="button" class="item-btn" onclick="setMode('cute', 'Милая зайка 🥰', 'Мур-мур, котик! Ты зашел ко мне 🥰💕', this)">🥰 Милая</button>
+      <button type="button" class="item-btn" onclick="setMode('angry', 'Злая и обиженная 😡', 'Чего тыкаешь?! Я вообще-то злюсь! 😡', this)">😡 Злая</button>
+      <button type="button" class="item-btn" onclick="setMode('yandere', 'Одержимая яндере 🔪', 'Ты ведь смотришь только на меня?.. ❤️🔪', this)">🔪 Яндере</button>
     </div>
 
     <div class="grid hidden" id="panel-shop">
-      <button class="item-btn" onclick="buyGift(50, 1, 'Ммм, вкусный энергетик! Спасибо, котик ⚡️💕')">
+      <button type="button" class="item-btn" onclick="buyGift(50, 1, 'Ммм, вкусный энергетик! Спасибо, котик ⚡️💕')">
         <span>🥤 Энергетик</span>
         <span class="price">🪙 50</span>
       </button>
-      <button class="item-btn" onclick="buyGift(150, 3, 'Ого, роллы?! Ладно, ты сегодня молодец, дурак 😳🍣')">
+      <button type="button" class="item-btn" onclick="buyGift(150, 3, 'Ого, роллы?! Ладно, ты сегодня молодец, дурак 😳🍣')">
         <span>🍣 Сет роллов</span>
         <span class="price">🪙 150</span>
       </button>
-      <button class="item-btn" onclick="buyGift(400, 8, 'Аааа, огромный плюшевый медведь!! Обожаю тебя! 🥰🧸')">
+      <button type="button" class="item-btn" onclick="buyGift(400, 8, 'Аааа, огромный плюшевый медведь!! Обожаю тебя! 🥰🧸')">
         <span>🧸 Плюшевый мишка</span>
         <span class="price">🪙 400</span>
       </button>
-      <button class="item-btn" onclick="buyGift(1000, 25, 'СЕРЬЕЗНО?! Новый скин в CS?! Я вся твоя, любимый!! 🔥💎')">
+      <button type="button" class="item-btn" onclick="buyGift(1000, 25, 'СЕРЬЕЗНО?! Новый скин в CS?! Я вся твоя, любимый!! 🔥💎')">
         <span>🔪 Нож в CS2</span>
         <span class="price">🪙 1000</span>
       </button>
@@ -176,8 +184,8 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) tg.expand();
 
     let coins = parseInt(localStorage.getItem('sonya_coins') || '0');
     let love = parseInt(localStorage.getItem('sonya_love_lvl') || '1');
@@ -191,58 +199,45 @@
       document.getElementById('love-val').innerText = love;
     }
 
-    // Синтезатор милого кошачьего «мяу» без сторонних файлов
     function playMeow() {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-        osc.frequency.exponentialRampToValueAtTime(600, now + 0.25);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(550, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.24);
 
-        gain.gain.setValueAtTime(0.01, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.linearRampToValueAtTime(0.35, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.27);
+        osc.stop(now + 0.26);
       } catch (e) {}
     }
 
-    const avatarBox = document.getElementById('avatar-box');
-
-    avatarBox.addEventListener('pointerdown', function(e) {
-      e.preventDefault();
+    function doTap(e) {
       coins += perTap;
       localStorage.setItem('sonya_coins', coins);
       updateUI();
 
-      // Анимация нажатия
-      avatarBox.classList.add('tapped');
-      setTimeout(() => avatarBox.classList.remove('tapped'), 90);
-
-      // Вибрация (Telegram + стандартный вибромотор телефона)
-      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-      if (navigator.vibrate) navigator.vibrate(25);
-
-      // Милый звук «мяу»
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      if (navigator.vibrate) navigator.vibrate(30);
       playMeow();
 
-      // Вылетающая цифра монеток в месте касания
-      const rect = avatarBox.getBoundingClientRect();
+      const btn = document.getElementById('tap-btn');
       const plus = document.createElement('div');
       plus.className = 'float-plus';
       plus.innerText = '+' + perTap + ' 🪙';
-      plus.style.left = (e.clientX - rect.left - 15) + 'px';
-      plus.style.top = (e.clientY - rect.top - 15) + 'px';
-      avatarBox.appendChild(plus);
-      setTimeout(() => plus.remove(), 750);
+      btn.appendChild(plus);
+      setTimeout(() => plus.remove(), 700);
 
       if (Math.random() < 0.25) {
         const phrases = [
@@ -253,7 +248,7 @@
         ];
         document.getElementById('speech').innerText = phrases[Math.floor(Math.random() * phrases.length)];
       }
-    });
+    }
 
     function switchTab(tab) {
       document.getElementById('tab-modes').classList.toggle('active', tab === 'modes');
@@ -265,9 +260,11 @@
     function buyGift(cost, lvlGain, reaction) {
       if (coins < cost) {
         document.getElementById('speech').innerText = `Не хватает монеток, дурак! Нужно еще ${cost - coins} 🪙 😤`;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
         return;
       }
       coins -= cost;
       love += lvlGain;
       perTap = Math.max(1, Math.floor(love / 2));
+      localStorage.setItem('sonya_coins', coins);
+      localStorage.setItem('sonya_love_lvl', love);
